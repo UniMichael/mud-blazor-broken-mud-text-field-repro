@@ -1,0 +1,32 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<MudStack Gap="3" class="pa-4">
+    <div><b>Note:</b> This bug cannot be reproduced on try.mudblazor.com</div>
+
+    <MudTextField T="decimal?"
+                  Label="Only two-way data binding"
+                  @bind-Value:get="@_model.Value"
+                  @bind-Value:set="@(value => _model.Value = value.HasValue ? decimal.Round(value.Value, 2) : null)"
+                  Variant="Variant.Outlined" />
+
+    <MudTextField T="decimal?"
+                  Label="Text property workaround"
+                  Text="@_model.Value.ToString()"
+                  @bind-Value:get="@_model.Value"
+                  @bind-Value:set="@(value => _model.Value = value.HasValue ? decimal.Round(value.Value, 2) : null)"
+                  Variant="Variant.Outlined" /> 
+
+    <div>Value is: @_model.Value</div>
+</MudStack>
+
+@code {
+
+    class WrapperObject
+    {
+        public decimal? Value { get; set; }
+    }
+
+    private readonly WrapperObject _model = new();
+}
